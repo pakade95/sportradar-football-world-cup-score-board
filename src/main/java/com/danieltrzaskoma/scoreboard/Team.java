@@ -2,15 +2,17 @@ package com.danieltrzaskoma.scoreboard;
 
 record Team(String name) {
     public Team(final String name) {
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Team name cannot be empty!");
+        if (isInvalidName(name)) {
+            throw new IllegalArgumentException("Team name cannot be null, blank, or contain non-letters");
         }
+        this.name = capitalize(name);
+    }
 
-        if (!name.chars().allMatch(Character::isLetter)) {
-            throw new IllegalArgumentException("Team name must contain only letters!");
-        }
+    private static boolean isInvalidName(String name) {
+        return name == null || name.isBlank() || !name.chars().allMatch(Character::isLetter);
+    }
 
-        String lower = name.toLowerCase();
-        this.name = Character.toUpperCase(lower.charAt(0)) + lower.substring(1);
+    private static String capitalize(String name) {
+        return name.substring(0, 1).toUpperCase() + name.substring(1).toLowerCase();
     }
 }
