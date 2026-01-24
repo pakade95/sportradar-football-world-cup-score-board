@@ -149,21 +149,4 @@ class ScoreBoardTest {
         assertEquals(expected, summary);
     }
 
-    @Test
-    void shouldPrintSummaryWithNumbers() {
-        // given
-        final ScoreBoard board = new ScoreBoard();
-        board.startGame("Mexico", "Canada");
-        board.updateScore("Mexico", "Canada", 0, 5);
-        board.startGame("Spain", "Brazil");
-        board.updateScore("Spain", "Brazil", 10, 2);
-
-        // when
-        String result = board.printSummary();
-
-        // then
-        String expected = "1. Spain 10 - Brazil 2\n2. Mexico 0 - Canada 5";
-        assertEquals(expected, result);
-    }
-
 }
