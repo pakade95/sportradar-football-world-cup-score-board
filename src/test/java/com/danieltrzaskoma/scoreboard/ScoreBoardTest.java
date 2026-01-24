@@ -67,6 +67,17 @@ class ScoreBoardTest {
         assertEquals("Mexico 1 - Canada 2", board.getSummary().getFirst());
     }
 
+    @Test
+    void shouldRejectUpdateWhenGameNotFound() {
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame("Mexico", "Canada");
+
+        // when & then
+        assertThrows(IllegalArgumentException.class,
+            () -> board.updateScore("Brazil", "Canada", 3, 0));
+    }
+
     @ParameterizedTest
     @CsvSource({
         "-1,0",
@@ -142,8 +153,10 @@ class ScoreBoardTest {
     void shouldPrintSummaryWithNumbers() {
         // given
         final ScoreBoard board = new ScoreBoard();
-        board.startGame("Mexico", "Canada");   board.updateScore("Mexico","Canada",0,5);
-        board.startGame("Spain","Brazil");     board.updateScore("Spain","Brazil",10,2);
+        board.startGame("Mexico", "Canada");
+        board.updateScore("Mexico", "Canada", 0, 5);
+        board.startGame("Spain", "Brazil");
+        board.updateScore("Spain", "Brazil", 10, 2);
 
         // when
         String result = board.printSummary();
