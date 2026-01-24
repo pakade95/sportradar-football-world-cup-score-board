@@ -3,12 +3,14 @@ package com.danieltrzaskoma.scoreboard;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static com.danieltrzaskoma.scoreboard.Game.SUMMARY_ORDER;
 
 public class ScoreBoard {
+    private static final Logger logger = Logger.getLogger(ScoreBoard.class.getName());
     private final List<Game> games = new ArrayList<>();
     private int sequence = 0;
 
@@ -17,15 +19,21 @@ public class ScoreBoard {
         final Team awayTeam = new Team(away);
 
         validateTeams(homeTeam, awayTeam);
-        games.add(new Game(homeTeam, awayTeam, sequence++));
+        final Game game = new Game(homeTeam, awayTeam, sequence++);
+        games.add(game);
+        logger.info(() -> "Game started: " + game.display());
     }
 
     public void updateScore(final String home, final String away, final int homeScore, final int awayScore) {
-        findGame(home, away).updateScore(homeScore, awayScore);
+        final Game game = findGame(home, away);
+        game.updateScore(homeScore, awayScore);
+        logger.info(() -> "Score updated: " + game.display());
     }
 
     public void finishGame(final String home, final String away) {
-        games.remove(findGame(home, away));
+        final Game game = findGame(home, away);
+        games.remove(game);
+        logger.info(() -> "Game finished: " + game.display());
     }
 
     public List<String> getSummary() {
