@@ -56,4 +56,17 @@ class ScoreBoardTest {
             () -> board.startGame(homeTeam2, awayTeam2));
     }
 
+    @Test
+    void shouldUpdateScore() {
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame("Mexico", "Canada");
+
+        // when
+        board.updateScore("Mexico", "Canada", 1, 2);
+
+        // then
+        assertEquals("Mexico 1 - Canada 2", board.getSummary().get(0));
+    }
+
 }
