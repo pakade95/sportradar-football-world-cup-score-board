@@ -40,4 +40,20 @@ class ScoreBoardTest {
         assertThrows(IllegalArgumentException.class, () -> board.startGame(homeTeam, awayTeam));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "Mexico, Canada, MEXICO, Brazil",
+        "Spain, Brazil, spain, Italy"
+    })
+    void shouldNotAllowTeamAlreadyPlaying(final String homeTeam1, final String awayTeam1,
+                                          final String homeTeam2, final String awayTeam2) {
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame(homeTeam1, awayTeam1);
+
+        // when & then
+        assertThrows(IllegalArgumentException.class,
+            () -> board.startGame(homeTeam2, awayTeam2));
+    }
+
 }
