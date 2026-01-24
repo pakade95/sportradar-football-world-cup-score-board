@@ -44,7 +44,7 @@ The summary would provide with the following information:
 
 1. Why was ArrayList chosen as the data structure?
 
- ArrayList was chosen due to the project's requirements. We don't intend to host hundreds of thousands of matches; the maximum number is estimated at several dozen – 48 national teams participate in the FIFA World Cup.There is no performance risk to considering a different data structure.
+ArrayList was chosen due to the project's requirements. We don't intend to host hundreds of thousands of matches; the maximum number is estimated at several dozen – 48 national teams participate in the FIFA World Cup.There is no performance risk to considering a different data structure.
 
 2. Why is Team a record and Game not?
 

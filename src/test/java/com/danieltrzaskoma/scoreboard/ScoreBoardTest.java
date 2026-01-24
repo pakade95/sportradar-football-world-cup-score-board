@@ -98,4 +98,15 @@ class ScoreBoardTest {
         assertTrue(board.getSummary().isEmpty());
     }
 
+    @Test
+    void shouldRejectFinishOperationWhenGameNotFound() {
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame("Mexico", "Canada");
+
+        // when & them
+        assertThrows(IllegalArgumentException.class,
+            () -> board.finishGame("Brazil", "Canada"));
+    }
+
 }
