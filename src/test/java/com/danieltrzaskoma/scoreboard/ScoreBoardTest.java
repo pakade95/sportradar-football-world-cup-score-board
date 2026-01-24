@@ -69,4 +69,22 @@ class ScoreBoardTest {
         assertEquals("Mexico 1 - Canada 2", board.getSummary().get(0));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+        "-1,0",
+        "0,-5",
+        "101,0",
+        "0,102",
+        "150,200"
+    })
+    void shouldRejectInvalidScores(final int homeScore, final int awayScore) {
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame("Mexico", "Canada");
+
+        // when & then
+        assertThrows(IllegalArgumentException.class,
+            () -> board.updateScore("Mexico", "Canada", homeScore, awayScore));
+    }
+
 }
