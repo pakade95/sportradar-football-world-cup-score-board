@@ -40,6 +40,7 @@ The summary would provide with the following information:
 4. A team cannot score more than 100 goals, a team cannot score a negative number of goals.
 5. It was assumed that the team could score fewer goals than before, this is due to domain assumptions - an invalid goal may be recognized at first, but after some time it should be updated and corrected.
 6. As an additional assumption, an ordinal number was added to the summary display, determining the order according to the implemented sorting.
+7. An additional component has been added to the application - a logger, showing the most important information about the application: start of a new meeting, result updates, end of the game.
 
 # Architecture Decision Record
 
