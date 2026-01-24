@@ -5,14 +5,17 @@ import java.util.List;
 
 public class ScoreBoard {
 
-    private final List<String> games = new ArrayList<>();
+    private final List<Game> games = new ArrayList<>();
+    private int sequence = 0;
 
-    public void startGame(String home, String away) {
-        games.add(home + " 0 - " + away + " 0");
+    public void startGame(final String homeTeam, final String awayTeam) {
+        games.add(new Game(new Team(homeTeam), new Team(awayTeam), sequence++));
     }
 
     public List<String> getSummary() {
-        return new ArrayList<>(games);
+        return games.stream()
+            .map(Game::display)
+            .toList();
     }
 
 }

@@ -29,3 +29,13 @@ The summary would provide with the following information:
 3. Mexico 0 - Canada 5
 4. Argentina 3 - Australia 1
 5. Germany 2 - France 2
+
+# Architecture Decision Record
+
+1. Why was ArrayList chosen as the data structure?
+
+ ArrayList was chosen due to the project's requirements. We don't intend to host hundreds of thousands of matches; the maximum number is estimated at several dozen – 48 national teams participate in the FIFA World Cup.There is no performance risk to considering a different data structure.
+
+2. Why is Team a record and Game not?
+
+The score can change during a match; using a record for Game would require the creation of a new object each time the score is updated. This would impact performance.
