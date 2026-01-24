@@ -5,6 +5,7 @@ record Team(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Team name cannot be empty!");
         }
+
         if (!name.chars().allMatch(Character::isLetter)) {
             throw new IllegalArgumentException("Team name must contain only letters!");
         }
