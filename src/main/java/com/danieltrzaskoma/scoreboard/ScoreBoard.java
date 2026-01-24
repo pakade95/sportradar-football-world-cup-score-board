@@ -40,11 +40,13 @@ public class ScoreBoard {
         return games.stream().sorted(SUMMARY_ORDER).map(Game::display).toList();
     }
 
-    public String printSummary() {
+    public void printSummary() {
         final AtomicInteger counter = new AtomicInteger(1);
-        return getSummary().stream()
+        String prettyGames = getSummary().stream()
             .map(string -> counter.getAndIncrement() + ". " + string)
             .collect(Collectors.joining("\n"));
+
+        System.out.println(prettyGames);
     }
 
     private void validateTeams(final Team home, final Team away) {
