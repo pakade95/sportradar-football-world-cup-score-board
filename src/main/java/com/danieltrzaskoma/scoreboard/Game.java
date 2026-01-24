@@ -21,4 +21,12 @@ class Game {
         return home.name() + " " + homeScore + " - " +
             away.name() + " " + awayScore;
     }
+
+    void updateScore(final int homeScore, final int awayScore) {
+        if (homeScore < 0 || homeScore > 100 || awayScore < 0 || awayScore > 100) {
+            throw new IllegalArgumentException("Score must be between 0 and 100");
+        }
+        this.homeScore = homeScore;
+        this.awayScore = awayScore;
+    }
 }

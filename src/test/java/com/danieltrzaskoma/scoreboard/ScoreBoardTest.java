@@ -66,7 +66,7 @@ class ScoreBoardTest {
         board.updateScore("Mexico", "Canada", 1, 2);
 
         // then
-        assertEquals("Mexico 1 - Canada 2", board.getSummary().get(0));
+        assertEquals("Mexico 1 - Canada 2", board.getSummary().getFirst());
     }
 
     @ParameterizedTest

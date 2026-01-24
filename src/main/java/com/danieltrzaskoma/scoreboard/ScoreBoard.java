@@ -33,4 +33,17 @@ public class ScoreBoard {
             .toList();
     }
 
+    public void updateScore(final String home, final String away, final int homeScore, final int awayScore) {
+        findGame(home, away).updateScore(homeScore, awayScore);
+    }
+
+    private Game findGame(final String home, final String away) {
+        final Team homeTeam = new Team(home);
+        final Team awayTeam = new Team(away);
+        return games.stream()
+            .filter(g -> g.home.equals(homeTeam) && g.away.equals(awayTeam))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("Game not found"));
+    }
+
 }
