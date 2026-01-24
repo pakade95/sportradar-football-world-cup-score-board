@@ -39,12 +39,13 @@ The summary would provide with the following information:
 3. Team cannot play against itself.
 4. A team cannot score more than 100 goals, a team cannot score a negative number of goals.
 5. It was assumed that the team could score fewer goals than before, this is due to domain assumptions - an invalid goal may be recognized at first, but after some time it should be updated and corrected.
+6. As an additional assumption, an ordinal number was added to the summary display, determining the order according to the implemented sorting.
 
 # Architecture Decision Record
 
 1. Why was ArrayList chosen as the data structure?
 
- ArrayList was chosen due to the project's requirements. We don't intend to host hundreds of thousands of matches; the maximum number is estimated at several dozen – 48 national teams participate in the FIFA World Cup.There is no performance risk to considering a different data structure.
+ArrayList was chosen due to the project's requirements. We don't intend to host hundreds of thousands of matches; the maximum number is estimated at several dozen – 48 national teams participate in the FIFA World Cup.There is no performance risk to considering a different data structure.
 
 2. Why is Team a record and Game not?
 
