@@ -2,6 +2,8 @@ package com.danieltrzaskoma.scoreboard;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static com.danieltrzaskoma.scoreboard.Game.SUMMARY_ORDER;
@@ -28,6 +30,13 @@ public class ScoreBoard {
 
     public List<String> getSummary() {
         return games.stream().sorted(SUMMARY_ORDER).map(Game::display).toList();
+    }
+
+    public String printSummary() {
+        final AtomicInteger counter = new AtomicInteger(1);
+        return getSummary().stream()
+            .map(string -> counter.getAndIncrement() + ". " + string)
+            .collect(Collectors.joining("\n"));
     }
 
     private void validateTeams(final Team home, final Team away) {
