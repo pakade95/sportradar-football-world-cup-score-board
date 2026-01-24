@@ -5,9 +5,10 @@ Main assumptions of the project:
 
 The boards support the following operations:
 
-1. Start a game. When a game starts, it should capture (being initial score 0-0)
-   a. Home team
-   b. Away Team
+1. Start a game. When a game starts, it should capture (being initial score 0-0):
+
+a. Home team b. Away Team
+
 2. Finish a game. It will remove a match from the scoreboard.
 3. Update score. Receiving the pair score; home team score and away team score
    updates a game score
@@ -36,6 +37,8 @@ The summary would provide with the following information:
 1. Team cannot participate in more than one match at the same time.
 2. Validation of team names - only letters are allowed.
 3. Team cannot play against itself.
+4. A team cannot score more than 100 goals, a team cannot score a negative number of goals.
+5. It was assumed that the team could score fewer goals than before, this is due to domain assumptions - an invalid goal may be recognized at first, but after some time it should be updated and corrected.
 
 # Architecture Decision Record
 
@@ -46,3 +49,7 @@ The summary would provide with the following information:
 2. Why is Team a record and Game not?
 
 The score can change during a match; using a record for Game would require the creation of a new object each time the score is updated. This would impact performance.
+
+3. Not creating tests for Game & Team
+
+No tests were created for Game & Test, even though some logical changes take place there. This is a conscious decision. ScoreBoard is a public API, and therefore the decision was made to host the tests there. As the application evolves, tests for individual objects and domains can be moved there.

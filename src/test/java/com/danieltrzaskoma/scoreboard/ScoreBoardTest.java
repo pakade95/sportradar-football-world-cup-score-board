@@ -20,10 +20,7 @@ class ScoreBoardTest {
         board.startGame("Mexico", "Canada");
 
         // then
-        assertEquals(
-            List.of("Mexico 0 - Canada 0"),
-            board.getSummary()
-        );
+        assertEquals(List.of("Mexico 0 - Canada 0"), board.getSummary());
     }
 
     @ParameterizedTest
