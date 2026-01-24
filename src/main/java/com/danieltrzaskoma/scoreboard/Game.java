@@ -20,7 +20,7 @@ class Game {
     }
 
     void updateScore(final int homeScore, final int awayScore) {
-        if (homeScore < 0 || homeScore > 100 || awayScore < 0 || awayScore > 100) {
+        if (checkIfNewScoreIsCorrect(homeScore, awayScore)) {
             throw new IllegalArgumentException("Score must be between 0 and 100");
         }
 
@@ -39,5 +39,9 @@ class Game {
 
     private int totalScore() {
         return homeScore + awayScore;
+    }
+
+    private static boolean checkIfNewScoreIsCorrect(int homeScore, int awayScore) {
+        return homeScore < 0 || homeScore > 100 || awayScore < 0 || awayScore > 100;
     }
 }

@@ -54,3 +54,9 @@ The score can change during a match; using a record for Game would require the c
 3. Not creating tests for Game & Team
 
 No tests were created for Game & Test, even though some logical changes take place there. This is a conscious decision. ScoreBoard is a public API, and therefore the decision was made to host the tests there. As the application evolves, tests for individual objects and domains can be moved there.
+
+4. In application, there is findGame function. This function searches for data on ongoing games, both for completion and updates. If a game cannot be found, an IllegalArgumentException is thrown.
+
+# Discussion
+
+1. Initially, I considered using tuples for Team and Score, but I discarded that idea when designing the application. Likewise, creating a separate class for Score doesn't make sense, as the result changes.
