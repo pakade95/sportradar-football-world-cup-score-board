@@ -1,5 +1,7 @@
 package com.danieltrzaskoma.scoreboard;
 
+import java.util.Comparator;
+
 class Game {
     final Team home;
     final Team away;
@@ -17,11 +19,6 @@ class Game {
         this.order = order;
     }
 
-    String display() {
-        return home.name() + " " + homeScore + " - " +
-            away.name() + " " + awayScore;
-    }
-
     void updateScore(final int homeScore, final int awayScore) {
         if (homeScore < 0 || homeScore > 100 || awayScore < 0 || awayScore > 100) {
             throw new IllegalArgumentException("Score must be between 0 and 100");
@@ -29,5 +26,18 @@ class Game {
 
         this.homeScore = homeScore;
         this.awayScore = awayScore;
+    }
+
+    String display() {
+        return home.name() + " " + homeScore + " - " +
+            away.name() + " " + awayScore;
+    }
+
+    static final Comparator<Game> SUMMARY_ORDER = Comparator
+        .comparingInt(Game::totalScore).reversed()
+        .thenComparing((game, nextGame) -> Integer.compare(nextGame.order, game.order));
+
+    private int totalScore() {
+        return homeScore + awayScore;
     }
 }

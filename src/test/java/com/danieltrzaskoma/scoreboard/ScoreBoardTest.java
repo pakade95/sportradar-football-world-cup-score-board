@@ -104,9 +104,53 @@ class ScoreBoardTest {
         final ScoreBoard board = new ScoreBoard();
         board.startGame("Mexico", "Canada");
 
-        // when & them
+        // when & then
         assertThrows(IllegalArgumentException.class,
             () -> board.finishGame("Brazil", "Canada"));
+    }
+
+    @Test
+    void shouldSortSummaryByTotalScoreAndRecency() {
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame("Mexico", "Canada");
+        board.updateScore("Mexico", "Canada", 0, 5);
+        board.startGame("Spain", "Brazil");
+        board.updateScore("Spain", "Brazil", 10, 2);
+        board.startGame("Germany", "France");
+        board.updateScore("Germany", "France", 2, 2);
+        board.startGame("Uruguay", "Italy");
+        board.updateScore("Uruguay", "Italy", 6, 6);
+        board.startGame("Argentina", "Australia");
+        board.updateScore("Argentina", "Australia", 3, 1);
+
+        // when
+        List<String> summary = board.getSummary();
+
+        // then
+        List<String> expected = List.of(
+            "Uruguay 6 - Italy 6",
+            "Spain 10 - Brazil 2",
+            "Mexico 0 - Canada 5",
+            "Argentina 3 - Australia 1",
+            "Germany 2 - France 2"
+        );
+        assertEquals(expected, summary);
+    }
+
+    @Test
+    void shouldPrintSummaryWithNumbers() {
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame("Mexico", "Canada");   board.updateScore("Mexico","Canada",0,5);
+        board.startGame("Spain","Brazil");     board.updateScore("Spain","Brazil",10,2);
+
+        // when
+        String result = board.printSummary();
+
+        // then
+        String expected = "1. Spain 10 - Brazil 2\n2. Mexico 0 - Canada 5";
+        assertEquals(expected, result);
     }
 
 }

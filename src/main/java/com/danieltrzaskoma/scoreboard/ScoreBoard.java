@@ -2,7 +2,11 @@ package com.danieltrzaskoma.scoreboard;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import static com.danieltrzaskoma.scoreboard.Game.SUMMARY_ORDER;
 
 public class ScoreBoard {
     private final List<Game> games = new ArrayList<>();
@@ -16,18 +20,23 @@ public class ScoreBoard {
         games.add(new Game(homeTeam, awayTeam, sequence++));
     }
 
-    public List<String> getSummary() {
-        return games.stream()
-            .map(Game::display)
-            .toList();
-    }
-
     public void updateScore(final String home, final String away, final int homeScore, final int awayScore) {
         findGame(home, away).updateScore(homeScore, awayScore);
     }
 
     public void finishGame(final String home, final String away) {
         games.remove(findGame(home, away));
+    }
+
+    public List<String> getSummary() {
+        return games.stream().sorted(SUMMARY_ORDER).map(Game::display).toList();
+    }
+
+    public String printSummary() {
+        final AtomicInteger counter = new AtomicInteger(1);
+        return getSummary().stream()
+            .map(string -> counter.getAndIncrement() + ". " + string)
+            .collect(Collectors.joining("\n"));
     }
 
     private void validateTeams(final Team home, final Team away) {
