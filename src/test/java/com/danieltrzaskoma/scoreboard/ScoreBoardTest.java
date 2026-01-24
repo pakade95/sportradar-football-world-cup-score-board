@@ -8,6 +8,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ScoreBoardTest {
 
@@ -82,6 +83,19 @@ class ScoreBoardTest {
         // when & then
         assertThrows(IllegalArgumentException.class,
             () -> board.updateScore("Mexico", "Canada", homeScore, awayScore));
+    }
+
+    @Test
+    void shouldRemoveGameWhenFinished() {
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame("Mexico", "Canada");
+
+        // when
+        board.finishGame("Mexico", "Canada");
+
+        // then
+        assertTrue(board.getSummary().isEmpty());
     }
 
 }
