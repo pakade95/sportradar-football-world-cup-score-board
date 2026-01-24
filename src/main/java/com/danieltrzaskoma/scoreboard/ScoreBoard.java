@@ -22,8 +22,9 @@ public class ScoreBoard {
             .flatMap(game -> Stream.of(game.home, game.away))
             .anyMatch(team -> team.equals(home) || team.equals(away));
 
-        if (alreadyPlaying)
+        if (alreadyPlaying) {
             throw new IllegalArgumentException("Team is already playing another game");
+        }
     }
 
     public List<String> getSummary() {

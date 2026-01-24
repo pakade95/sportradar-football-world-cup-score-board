@@ -8,9 +8,9 @@ class Game {
     final int order;
 
     Game(final Team home, Team away, int order) {
-        if (home.equals(away))
+        if (home.equals(away)) {
             throw new IllegalArgumentException("Team cannot play itself");
-
+        }
 
         this.home = home;
         this.away = away;
