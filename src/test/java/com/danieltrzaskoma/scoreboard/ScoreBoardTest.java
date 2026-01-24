@@ -104,7 +104,7 @@ class ScoreBoardTest {
         final ScoreBoard board = new ScoreBoard();
         board.startGame("Mexico", "Canada");
 
-        // when & them
+        // when & then
         assertThrows(IllegalArgumentException.class,
             () -> board.finishGame("Brazil", "Canada"));
     }

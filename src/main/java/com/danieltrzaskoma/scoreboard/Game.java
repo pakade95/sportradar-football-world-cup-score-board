@@ -1,5 +1,7 @@
 package com.danieltrzaskoma.scoreboard;
 
+import java.util.Comparator;
+
 class Game {
     final Team home;
     final Team away;
@@ -29,5 +31,13 @@ class Game {
 
         this.homeScore = homeScore;
         this.awayScore = awayScore;
+    }
+
+    static final Comparator<Game> SUMMARY_ORDER = Comparator
+        .comparingInt(Game::totalScore).reversed()
+        .thenComparing((game, nextGame) -> Integer.compare(nextGame.order, game.order));
+
+    private int totalScore() {
+        return homeScore + awayScore;
     }
 }
