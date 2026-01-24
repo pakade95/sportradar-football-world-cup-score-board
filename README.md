@@ -30,6 +30,13 @@ The summary would provide with the following information:
 4. Argentina 3 - Australia 1
 5. Germany 2 - France 2
 
+
+# Domain Assumptions 
+
+1. Team cannot participate in more than one match at the same time.
+2. Validation of team names - only letters are allowed.
+3. Team cannot play against itself.
+
 # Architecture Decision Record
 
 1. Why was ArrayList chosen as the data structure?
