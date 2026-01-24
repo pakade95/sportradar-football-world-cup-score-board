@@ -26,6 +26,10 @@ public class ScoreBoard {
         findGame(home, away).updateScore(homeScore, awayScore);
     }
 
+    public void finishGame(final String home, final String away) {
+        games.remove(findGame(home, away));
+    }
+
     private void validateTeams(final Team home, final Team away) {
         final boolean alreadyPlaying = games.stream()
             .flatMap(game -> Stream.of(game.home, game.away))
