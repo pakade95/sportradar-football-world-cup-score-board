@@ -49,6 +49,11 @@ public class ScoreBoard {
         System.out.println(prettyGames);
     }
 
+    public List<String> getSummaryByContinent() {
+
+        return List.of();
+    }
+
     private void validateTeams(final Team home, final Team away) {
         final boolean alreadyPlaying = games.stream()
             .flatMap(game -> Stream.of(game.home, game.away))

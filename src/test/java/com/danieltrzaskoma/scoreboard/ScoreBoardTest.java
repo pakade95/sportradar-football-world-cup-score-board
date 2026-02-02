@@ -149,4 +149,33 @@ class ScoreBoardTest {
         assertEquals(expected, summary);
     }
 
+
+    @Test
+    void shouldSortSummaryByGoalsScoreByContinent(){
+        // given
+        final ScoreBoard board = new ScoreBoard();
+        board.startGame("Germany", "Canada");
+        board.updateScore("Germany", "Canada", 3, 2);
+        board.startGame("Poland", "USA");
+        board.updateScore("Poland", "USA", 3, 3);
+        board.startGame("Australia", "France");
+        board.updateScore("Australia", "France", 3, 0);
+        board.startGame("China", "Italy");
+        board.updateScore("China", "Italy", 1, 0);
+
+        // when
+        List<String> summaryByContinent = board.getSummaryByContinent();
+
+        // then
+        List<String> expected = List.of(
+            "Europe 6",
+            "North America 5",
+            "Australia 3",
+            "Asia 1"
+        );
+        assertEquals(expected, summaryByContinent);
+
+
+    }
+
 }
