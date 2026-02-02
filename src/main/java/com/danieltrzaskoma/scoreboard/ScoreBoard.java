@@ -1,7 +1,9 @@
 package com.danieltrzaskoma.scoreboard;
 
 import java.util.ArrayList;
+import java.util.IntSummaryStatistics;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -49,9 +51,16 @@ public class ScoreBoard {
         System.out.println(prettyGames);
     }
 
-    public List<String> getSummaryByContinent() {
-
-        return List.of();
+    public Map<Continent, Integer> getSummaryByContinent() {
+        return games.stream()
+            .flatMap(game -> Stream.of(
+                Map.entry(game.home.continent(), game.homeScore),
+                Map.entry(game.away.continent(), game.awayScore)
+            ))
+            .collect(Collectors.groupingBy(
+                Map.Entry::getKey,
+                Collectors.summingInt(Map.Entry::getValue)
+            ));
     }
 
     private void validateTeams(final Team home, final Team away) {

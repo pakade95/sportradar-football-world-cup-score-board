@@ -5,7 +5,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.List;
+import java.util.Map;
 
+import static com.danieltrzaskoma.scoreboard.Continent.ASIA;
+import static com.danieltrzaskoma.scoreboard.Continent.AUSTRALIA;
+import static com.danieltrzaskoma.scoreboard.Continent.EUROPE;
+import static com.danieltrzaskoma.scoreboard.Continent.NORTH_AM;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -151,27 +156,27 @@ class ScoreBoardTest {
 
 
     @Test
-    void shouldSortSummaryByGoalsScoreByContinent(){
+    void shouldSortSummaryByGoalsScoreByContinent() {
         // given
         final ScoreBoard board = new ScoreBoard();
         board.startGame("Germany", "Canada");
         board.updateScore("Germany", "Canada", 3, 2);
-        board.startGame("Poland", "USA");
-        board.updateScore("Poland", "USA", 3, 3);
+        board.startGame("Poland", "America");
+        board.updateScore("Poland", "America", 3, 3);
         board.startGame("Australia", "France");
         board.updateScore("Australia", "France", 3, 0);
         board.startGame("China", "Italy");
         board.updateScore("China", "Italy", 1, 0);
 
         // when
-        List<String> summaryByContinent = board.getSummaryByContinent();
+        Map<Continent, Integer> summaryByContinent = board.getSummaryByContinent();
 
         // then
-        List<String> expected = List.of(
-            "Europe 6",
-            "North America 5",
-            "Australia 3",
-            "Asia 1"
+        var expected = Map.of(
+            EUROPE, 6,
+            NORTH_AM, 5,
+            AUSTRALIA, 3,
+            ASIA, 1
         );
         assertEquals(expected, summaryByContinent);
 
